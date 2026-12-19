@@ -1,103 +1,91 @@
-"""Лаба 2. Тетевин Матвей Вадимович, БИВТ-25-4-4.
-
-Запуск: python main.py
-"""
-
 from abc import ABC, abstractmethod
-from typing import Optional
 
 
 class Pet(ABC):
     @abstractmethod
-    def express(self) -> None:
+    def getName(self):
         pass
 
     @abstractmethod
-    def getName(self) -> str:
+    def getAge(self):
         pass
 
     @abstractmethod
-    def getAge(self) -> int:
+    def getAgeInHumanYears(self):
         pass
 
     @abstractmethod
-    def getAgeInHumanYears(self) -> int:
+    def express(self):
         pass
 
 
 class Animal(Pet):
-    def __init__(self, name: str, age: int) -> None:
-        if not isinstance(name, str) or not name.strip():
-            raise ValueError("Кличка не должна быть пустой")
-        if type(age) is not int or age < 0:
-            raise ValueError("Возраст должен быть целым неотрицательным числом")
+    def __init__(self, name, age):
         self.__name = name
         self.__age = age
 
-    def getName(self) -> str:
+    def getName(self):
         return self.__name
 
-    def getAge(self) -> int:
+    def getAge(self):
         return self.__age
 
-    def happyBirthday(self) -> None:
+    def happyBirthday(self):
         self.__age += 1
 
 
 class Parrot(Animal):
-    def getAgeInHumanYears(self) -> int:
+    def getAgeInHumanYears(self):
         return self.getAge() * 5
 
-    def express(self) -> None:
-        print(f'{self.getName()}: "Hello!"')
-        print("   \\\n   (o>\n\\\\_//)\n \\_/_)\n  _|_")
+    def express(self):
+        print(f"{self.getName()} говорит: Привет!")
 
 
 class Turtle(Animal):
-    def getAgeInHumanYears(self) -> int:
+    def getAgeInHumanYears(self):
         age = self.getAge()
         if age == 0:
             return 0
         return 15 + (age - 1) * 2
 
-    def express(self) -> None:
-        print("  _____     ____\n /      \\  |  o |\n|        |/ ___\\|\n|_________/\n|_|_| |_|_|")
+    def express(self):
+        print(f"{self.getName()} прячется в панцирь.")
 
 
 class Person:
-    def __init__(self, name: str, pet: Optional[Pet] = None) -> None:
-        if not isinstance(name, str) or not name.strip():
-            raise ValueError("Имя не должно быть пустым")
+    def __init__(self, name, pet=None):
         self.__name = name
         self.__pet = pet
 
-    def setPet(self, pet: Optional[Pet]) -> None:
+    def setPet(self, pet):
         self.__pet = pet
 
-    def getPetInfo(self) -> None:
-        print("--------------------")
+    def getPetInfo(self):
         pet = self.__pet
         if pet is None:
-            print(f"{self.__name} has no pet yet")
-        else:
-            print(f"Pet for {self.__name} is named {pet.getName()}")
-            print(f"Age: {pet.getAge()} year(s), about {pet.getAgeInHumanYears()} human years")
-            print("And it expresses itself like this:")
-            pet.express()
-        print("--------------------")
+            print(f"{self.__name}: пока нет питомца.")
+            return
+
+        print(f"{self.__name}: питомец {pet.getName()}")
+        print(f"Возраст (лет): {pet.getAge()}")
+        print(f"Возраст в человеческих годах: {pet.getAgeInHumanYears()}")
+        pet.express()
 
 
-def main() -> None:
-    kesha = Parrot("Kesha", 2)
-    zavala = Turtle("Zavala", 4)
-    kesha.happyBirthday()
+def main():
+    parrot = Parrot("Кеша", 2)
+    parrot.happyBirthday()
+    anya = Person("Аня", parrot)
+    dima = Person("Дима")
 
-    jack = Person("Jack", kesha)
-    john = Person("John")
-    jack.getPetInfo()
-    john.getPetInfo()
-    john.setPet(zavala)
-    john.getPetInfo()
+    anya.getPetInfo()
+    print()
+    dima.getPetInfo()
+    print()
+
+    dima.setPet(Turtle("Тоша", 4))
+    dima.getPetInfo()
 
 
 if __name__ == "__main__":
